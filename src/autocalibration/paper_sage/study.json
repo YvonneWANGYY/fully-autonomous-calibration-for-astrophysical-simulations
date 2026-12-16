@@ -6,60 +6,55 @@
     "sfr_density_evolution",
     "stellar_mass_function"
   ],
+  "selection": "lowest complete-bin score over all 50 in-budget simulations (25 initial and 25 adaptive)",
   "cases": [
     {
       "directory": "smf050-free",
-      "series": "SMF50% (8 parameters)",
-      "job": "9356",
-      "rule": "adaptive_and_final",
-      "expected_model": "extended_ranges_LH25_smf050_20261113_crqsf_iter16_000",
-      "original_history_sha256": "7fe6fa9b24ee9edcde74490d76bb3a736730c5dea00a87dcc68231c8ddca7a78",
-      "original_target_sha256": "9c8e0b62103920e2e09bb3a88bb56e755018f53beaf752cdfb43742eb3a4f57b"
-    },
-    {
-      "directory": "smf050-fixed",
-      "series": "SMF50% ($f_b$ fixed)",
-      "job": "9399",
-      "rule": "adaptive_and_final",
-      "expected_model": "expanded_flow5000_7param_smf050_20261114_crqsf_iter22_000",
-      "original_history_sha256": "95e95c6ee4edca8bc9802b1694effb9bf27c9d49ffbc4c43b5c476eab692b668",
-      "original_target_sha256": "9c8e0b62103920e2e09bb3a88bb56e755018f53beaf752cdfb43742eb3a4f57b"
+      "series": "Five targets, SMF 50%, free f_b",
+      "campaign": "9356",
+      "score": "L5",
+      "expected_model": "extended_ranges_LH25_smf050_20261113_crqsf_iter11_000",
+      "history_sha256": "e32b861330b9f06798ae70557263dfd93d6d7b0792a66945b856dbb52b684356"
     },
     {
       "directory": "smf080-free",
-      "series": "SMF80% (8 parameters)",
-      "job": "9518",
-      "rule": "adaptive_and_final",
-      "expected_model": "expanded_flow5000_smf080_20261115_crqsf_iter16_000",
-      "original_history_sha256": "f6f7778ba499fd998ce60f1e475c24d7f55fb278e8e04647fe61fe41de8ba50b",
-      "original_target_sha256": "143f3a917390526fecc666475d622d9931d8033b33a1234cbfa95491b406b099"
+      "series": "Five targets, SMF 80%, free f_b",
+      "campaign": "9518",
+      "score": "L5",
+      "expected_model": "expanded_flow5000_smf080_20261115_crqsf_iter17_000",
+      "history_sha256": "9c40c2c493e336167f5297c0eb6544b1745f36e68bf1f897f866b672de6b9304"
+    },
+    {
+      "directory": "smf050-fixed",
+      "series": "Five targets, SMF 50%, fixed f_b",
+      "campaign": "9399",
+      "score": "L5",
+      "expected_model": "expanded_flow5000_7param_smf050_20261114_crqsf_iter12_000",
+      "history_sha256": "6ad29fa23fa3748d27e2fbf5443359d69eea5941ec77e0e4400694c3bbd72a60"
     },
     {
       "directory": "smf080-fixed",
-      "series": "SMF80% ($f_b$ fixed)",
-      "job": "9400",
-      "rule": "adaptive_and_final",
-      "expected_model": "expanded_flow5000_7param_smf080_20261114_crqsf_iter13_000",
-      "original_history_sha256": "67786f4df7d079c004e055195c813b031c3be4ab816b6ca10dfa415fc33257ab",
-      "original_target_sha256": "143f3a917390526fecc666475d622d9931d8033b33a1234cbfa95491b406b099"
+      "series": "Five targets, SMF 80%, fixed f_b",
+      "campaign": "9400",
+      "score": "L5",
+      "expected_model": "expanded_flow5000_7param_smf080_20261114_crqsf_iter8_000",
+      "history_sha256": "ceb07f598fdd49b3643d2fcd26ea6a874f053f76468d4d9fd074c277fc00cfec"
     },
     {
       "directory": "equal8-free",
-      "series": "Eight targets: equal weights",
-      "job": "9739",
-      "rule": "adaptive",
-      "expected_model": "equal8_sdss_fixed_trial23_20261117_crqsf_iter18_000",
-      "original_history_sha256": "3f61149cd60ac40421eb6b001a1fb8f466233a7693dab0b78f212f4692cf8a45",
-      "original_target_sha256": "c1af729ce9950153bda0a8c54c32f5f3c294e3f80e8bbda4f517765472a2e57e"
+      "series": "Eight targets, free f_b",
+      "campaign": "11082",
+      "score": "L8",
+      "expected_model": "sage100_native_free_crqsf_iter17_000",
+      "history_sha256": "5c34353e930e9ccab035af73b101f6f97781d3ab521fabc0813b7adb7bfc9b84"
     },
     {
       "directory": "equal8-fixed",
-      "series": "Eight targets ($f_b$ fixed)",
-      "job": "9821",
-      "rule": "final",
-      "expected_model": "equal8_fb017_sdss_flow5000_20261118_final_mixture_mixture_map_000",
-      "original_history_sha256": "bfb3c1ff1b22cbfa4cc7aebf2a67c6fe1398702a592a56f72542c8e6ed38c68e",
-      "original_target_sha256": "c1af729ce9950153bda0a8c54c32f5f3c294e3f80e8bbda4f517765472a2e57e"
+      "series": "Eight targets, fixed f_b",
+      "campaign": "11081",
+      "score": "L8",
+      "expected_model": "sage100_native_fixed_crqsf_iter9_000",
+      "history_sha256": "83057a135df15463fd6f3ebd3e0d4aef64a70ec8cf4b013e22d786fe01ea6516"
     }
   ]
 }

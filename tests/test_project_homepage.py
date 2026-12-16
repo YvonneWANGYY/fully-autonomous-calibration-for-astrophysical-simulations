@@ -16,11 +16,11 @@ class ProjectHomepageTests(unittest.TestCase):
         text = self.index_path.read_text()
         sections = re.findall(r'<section id="([^"]+)"', text)
         self.assertEqual(sections, ["overview", "quickstart", "your-problem", "settings", "results", "faq"])
-        self.assertIn("@v0.5.2", text)
+        self.assertIn("@v0.6.0", text)
         self.assertNotIn("@v0.2.0", text)
         for term in ("autocalibration reproduce-sage", "best_observed", "final_recommendation",
                      "published manual calibration", "Croton et al.", "sage-home/sage-model",
-                     "0.104723", "0.128536", "18.5%", "every_iteration"):
+                     "0.091649", "0.139199", "34.2%", "every_iteration"):
             self.assertIn(term, text)
 
     def test_heat_download_matches_the_commands_and_released_simulator(self):

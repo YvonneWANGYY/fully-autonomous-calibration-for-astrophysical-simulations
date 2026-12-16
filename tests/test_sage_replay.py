@@ -12,9 +12,9 @@ from autocalibration.sage import ObservableLoss, replay
 class SageReplayTests(unittest.TestCase):
     def test_current_paper_table(self):
         rows = list(replay(ROOT / "src/autocalibration/paper_sage"))
-        expected = [(0.090493, 0.128536), (0.058346, 0.157553), (0.055785, 0.134744),
-                    (0.047770, 0.144398), (0.043655, 0.134188), (0.082809, 0.104723),
-                    (0.094088, 0.100687)]
+        expected = [(0.090493, 0.139199), (0.06267, 0.112786), (0.05632, 0.108483),
+                    (0.085354, 0.159492), (0.049506, 0.109645), (0.065361, 0.091649),
+                    (0.05314, 0.105025)]
         self.assertEqual([(round(r["L5"], 6), round(r["L8"], 6)) for r in rows], expected)
 
     def test_full_coverage_required(self):

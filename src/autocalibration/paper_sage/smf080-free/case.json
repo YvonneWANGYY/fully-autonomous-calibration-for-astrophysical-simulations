@@ -1,6 +1,5 @@
 {
   "branch": "smf080",
-  "source_root": "sage80_8param_expanded_flow5000_LH25_20261115",
   "parameter_set": "sage-paper8",
   "theta_keys": [
     "BaryonFrac_scale",
@@ -36,7 +35,7 @@
     "QuasarModeEfficiency_scale": {
       "kind": "linear",
       "low": 0.0,
-      "high": 20.0
+      "high": 60.0
     },
     "RadioModeEfficiency_scale": {
       "high": 10.0,
@@ -56,37 +55,37 @@
   },
   "target_name": "target_smf080_equalothers.json",
   "initial_run_ids": [
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_000",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_001",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_002",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_003",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_004",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_005",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_006",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_007",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_008",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_009",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_010",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_011",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_012",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_013",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_014",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_015",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_016",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_017",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_018",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_019",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_020",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_021",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_022",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_023",
-    "lhs_quasar_bh_sn_shared_seed20261106_20261113_024"
+    "lhs_wideQ_seed20261106_20261211_000",
+    "lhs_wideQ_seed20261106_20261211_001",
+    "lhs_wideQ_seed20261106_20261211_002",
+    "lhs_wideQ_seed20261106_20261211_003",
+    "lhs_wideQ_seed20261106_20261211_004",
+    "lhs_wideQ_seed20261106_20261211_005",
+    "lhs_wideQ_seed20261106_20261211_006",
+    "lhs_wideQ_seed20261106_20261211_007",
+    "lhs_wideQ_seed20261106_20261211_008",
+    "lhs_wideQ_seed20261106_20261211_009",
+    "lhs_wideQ_seed20261106_20261211_010",
+    "lhs_wideQ_seed20261106_20261211_011",
+    "lhs_wideQ_seed20261106_20261211_012",
+    "lhs_wideQ_seed20261106_20261211_013",
+    "lhs_wideQ_seed20261106_20261211_014",
+    "lhs_wideQ_seed20261106_20261211_015",
+    "lhs_wideQ_seed20261106_20261211_016",
+    "lhs_wideQ_seed20261106_20261211_017",
+    "lhs_wideQ_seed20261106_20261211_018",
+    "lhs_wideQ_seed20261106_20261211_019",
+    "lhs_wideQ_seed20261106_20261211_020",
+    "lhs_wideQ_seed20261106_20261211_021",
+    "lhs_wideQ_seed20261106_20261211_022",
+    "lhs_wideQ_seed20261106_20261211_023",
+    "lhs_wideQ_seed20261106_20261211_024"
   ],
   "initial_seed": 20261106,
   "initial": 25,
   "adaptive": 25,
   "final_simulations": 1,
-  "tuning_trials": 0,
+  "tuning_trials": 100,
   "tuning_epochs": 1000,
   "training_epochs": 1000,
   "folds": 5,
@@ -124,19 +123,14 @@
     "black_hole_bulge_relation": 0.05
   },
   "tuned_parameter_names": [],
-  "comparison": "Controlled candidate-pool experiment; no retuning",
-  "reference_campaign": "quasar_bh_sn_freshLH25_cpu_20261113",
-  "reference_job": "9357.happiness",
-  "changed_factor": "Adaptive candidate pool reduced from 10000 to 5000 generated, scored and returned candidates; original reward schedule retained",
   "independent_prior_fraction": 0.0,
   "independent_prior_seed": 41,
   "proposal_candidates": 5000,
   "candidate_pool_size": 5000,
   "proposal_seed_label": "expanded_flow5000_smf080_20261115",
-  "comparison_reference_job": "9357.happiness",
   "device": "cpu",
   "gpu_request": 0,
-  "initial_design": "Regenerated shared LH25: physical quasar [0,0.1] linear, BH growth [0,0.3] linear, SN reheating [0.3,60] log10; other ranges unchanged",
+  "initial_design": "Shared 25-point Latin hypercube with the quasar-mode efficiency range widened to [0, 0.3]",
   "cpus": 18,
   "controller_cpus": 18,
   "controller_mpiprocs": 8,
@@ -149,11 +143,10 @@
   "ngpus": 0,
   "simulation_placement": "Same allocation as controller; sequential training and simulation stages",
   "initial_mode": "lhs_quasar_bh_sn_shared_seed20261106_20261113",
-  "shared_initial_root": "quasar_bh_sn_freshLH25_cpu_20261113",
   "physical_ranges": {
     "QuasarModeEfficiency": [
       0,
-      0.1
+      0.3
     ],
     "BlackHoleGrowthRate": [
       0,
@@ -164,7 +157,7 @@
       60
     ]
   },
-  "fixed_hyperparameters_source": "best_hyperparams.json",
+  "fixed_hyperparameters_source": "/home/ivyonne/quasar_bh_sn_freshLH25_cpu_20261113/smf080/tuning/best_hyperparams.json",
   "minimum_existing_normalized_distance": 0.05,
   "hyperparameter_provenance": "Reused original 64-trial Optuna trial30, 40/10 split; not retuned on new initial25",
   "baseline_results": {
@@ -182,5 +175,6 @@
     "adaptive": 25,
     "final": 1
   },
-  "returned_candidates": 5000
+  "returned_candidates": 5000,
+  "sampling_temperature": 0.7
 }

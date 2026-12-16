@@ -120,22 +120,25 @@ from the cost penalty.
 
 ## Reproduce the SAGE results
 
-Version 0.2.0 includes the processed observations and simulation measurements
-needed for the paper's SAGE model-comparison table. From an installed copy, run:
+Version 0.6.0 includes the processed observations and simulation measurements
+needed for the paper's SAGE model-comparison table. The six searches use a
+quasar-mode efficiency range of [0, 0.3]. From an installed copy, run:
 
 ```bash
 autocalibration reproduce-sage
 ```
 
-The command reselects the reported model for each of six configurations from
-its archived evaluation history. It computes the equally weighted five- and
+The command reselects the reported model for each of six configurations as the
+lowest-loss simulation among the 50 in its archived history (25 initial and
+25 adaptive). Five-target searches are ranked by the five-observable loss and
+eight-target searches by the eight-observable loss. It computes the equally weighted five- and
 eight-observable losses for those models and the published manual calibration.
 For each observable it divides the model residual by half the range of its
 observed target values, squares and averages across bins, then averages the
-observable means. An incomplete target profile is ineligible for selection.
-The eight-target fixed-baryon row uses the evaluated final recommendation.
-The reference and fixed-baryon eight-target rows yield eight-observable losses
-of 0.128536 and 0.100687.
+observable means. The highest-mass quenched-fraction bin sets the observed
+range but is excluded from the error. An incomplete target profile is
+ineligible for selection. The published manual calibration gives
+five- and eight-observable losses of 0.090493 and 0.139199.
 
 To exercise the paper's flow-based proposal code, install the optional PyTorch
 dependency and train a first-round ensemble from the archived initial design:
@@ -156,7 +159,8 @@ experiment requires a fresh design and new forward simulations.
 The [study directory](src/autocalibration/paper_sage/) includes the binned
 observational targets and their source metadata, parameter transforms, initial
 and adaptive settings, logged first-round arguments, and 51 processed records
-per configuration. The six histories retain shared initial designs. Model
+per configuration: the 50 search simulations and the simulated density peak of
+the final ensemble (stage `final`), which is not used for selection. The six histories retain shared initial designs. Model
 profiles extracted for the comparison figure are included for computing held-out
 observable losses. The [flow source](src/autocalibration/paper_sage/flow/) comes
 from the fixed-baryon SMF50 run, with local filesystem and checkpoint

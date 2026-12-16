@@ -1,6 +1,5 @@
 {
   "branch": "equal8",
-  "source_root": "sage_equal8_fb017_retune_flow5000_20261118",
   "parameter_set": "sage-paper",
   "theta_keys": [
     "SfrEfficiency_scale",
@@ -30,7 +29,7 @@
     "QuasarModeEfficiency_scale": {
       "kind": "linear",
       "low": 0.0,
-      "high": 20.0
+      "high": 60.0
     },
     "RadioModeEfficiency_scale": {
       "high": 10.0,
@@ -50,37 +49,37 @@
   },
   "target_name": "target_equal8.json",
   "initial_run_ids": [
-    "lhs_sage7_expanded_shared_seed20261106_20261114_000",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_001",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_002",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_003",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_004",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_005",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_006",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_007",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_008",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_009",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_010",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_011",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_012",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_013",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_014",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_015",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_016",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_017",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_018",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_019",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_020",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_021",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_022",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_023",
-    "lhs_sage7_expanded_shared_seed20261106_20261114_024"
+    "lhs_sage7_wideQ_seed20261106_20261214_000",
+    "lhs_sage7_wideQ_seed20261106_20261214_001",
+    "lhs_sage7_wideQ_seed20261106_20261214_002",
+    "lhs_sage7_wideQ_seed20261106_20261214_003",
+    "lhs_sage7_wideQ_seed20261106_20261214_004",
+    "lhs_sage7_wideQ_seed20261106_20261214_005",
+    "lhs_sage7_wideQ_seed20261106_20261214_006",
+    "lhs_sage7_wideQ_seed20261106_20261214_007",
+    "lhs_sage7_wideQ_seed20261106_20261214_008",
+    "lhs_sage7_wideQ_seed20261106_20261214_009",
+    "lhs_sage7_wideQ_seed20261106_20261214_010",
+    "lhs_sage7_wideQ_seed20261106_20261214_011",
+    "lhs_sage7_wideQ_seed20261106_20261214_012",
+    "lhs_sage7_wideQ_seed20261106_20261214_013",
+    "lhs_sage7_wideQ_seed20261106_20261214_014",
+    "lhs_sage7_wideQ_seed20261106_20261214_015",
+    "lhs_sage7_wideQ_seed20261106_20261214_016",
+    "lhs_sage7_wideQ_seed20261106_20261214_017",
+    "lhs_sage7_wideQ_seed20261106_20261214_018",
+    "lhs_sage7_wideQ_seed20261106_20261214_019",
+    "lhs_sage7_wideQ_seed20261106_20261214_020",
+    "lhs_sage7_wideQ_seed20261106_20261214_021",
+    "lhs_sage7_wideQ_seed20261106_20261214_022",
+    "lhs_sage7_wideQ_seed20261106_20261214_023",
+    "lhs_sage7_wideQ_seed20261106_20261214_024"
   ],
   "initial_seed": 20261106,
   "initial": 25,
   "adaptive": 25,
   "final_simulations": 1,
-  "tuning_trials": 64,
+  "tuning_trials": 100,
   "tuning_epochs": 1000,
   "training_epochs": 1000,
   "folds": 5,
@@ -131,24 +130,20 @@
     "depth": 2,
     "num_bins": 4
   },
-  "fixed_settings_source": "inherited_hyperparams.json",
-  "comparison": "Joint architecture, optimizer, and regularization tuning on initial25 only",
-  "reference_job": "9739.happiness",
-  "changed_factor": "7parameters fb=.17,SDSS eight targets,retuned fixed-prior hyperparameters,5000flow candidates",
   "independent_prior_fraction": 0.0,
   "independent_prior_seed": 41,
   "fixed_baryon_fraction": 0.17,
   "proposal_candidates": 5000,
   "candidate_pool_size": 5000,
   "returned_candidates": 5000,
-  "proposal_seed_label": "equal8_fb017_sdss_flow5000_20261118",
+  "proposal_seed_label": "sdss_native_20261203_fixed",
   "retuned": true,
-  "initial_design": "Fresh shared seven-dimensional LH25 with expanded quasar/BH/SN bounds; BaryonFrac fixed to0.17",
+  "initial_design": "Shared 25-point Latin hypercube with the quasar-mode efficiency range widened to [0, 0.3]",
   "initial_mode": "lhs_sage7_expanded_shared_seed20261106_20261114",
   "physical_ranges": {
     "QuasarModeEfficiency": [
       0,
-      0.1
+      0.3
     ],
     "BlackHoleGrowthRate": [
       0,
@@ -159,8 +154,8 @@
       60
     ]
   },
-  "shared_initial_root": "sage7_expanded_ranges_flow5000_LH25_20261114",
   "case": "equal8",
-  "target_reference": "target_equal8.json",
-  "initial_metrics_sha256": "bbba8107ddc645decce2cbee18a40158878b472891e298efe2e340c5e31001b3"
+  "target_reference": "/home/ivyonne/sage_sdss_fixed_trial23_al25_20261117/equal8/target_equal8.json",
+  "initial_metrics_sha256": "aa8ab1ce4a2cae8fd6276dd57dad97fe19aa6312067cdd51d9c7b40b2348eaf8",
+  "sampling_temperature": 0.7
 }

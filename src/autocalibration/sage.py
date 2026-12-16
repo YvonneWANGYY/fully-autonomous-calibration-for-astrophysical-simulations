@@ -14,6 +14,8 @@ class ObservableLoss:
     """Mean of within-observable MSEs, using fixed target ranges."""
 
     def __init__(self, target, families=None):
+        # Excluded bins set the observable's range but do not enter the error.
+        excluded = set(target.get("evaluation_excluded_metric_ids", []))
         groups = defaultdict(dict)
         seen = set()
         for row in target["target_observational_metrics"]:
@@ -32,7 +34,7 @@ class ObservableLoss:
             span = max(values.values()) - min(values.values())
             if span <= 0:
                 raise ValueError(f"constant target range for {family}")
-            self.groups.append((values, span))
+            self.groups.append(({k: v for k, v in values.items() if k not in excluded}, span))
 
     def __call__(self, metrics):
         losses = []
@@ -58,16 +60,17 @@ def replay(directory):
         return {"model": label, "run_id": run_id, "L5": five(metrics), "L8": eight(metrics)}
 
     yield result("Fiducial model", "fiducial", profiles["Fiducial model"])
+    losses = {"L5": five, "L8": eight}
     for case in study["cases"]:
         folder = directory / case["directory"]
-        score = ObservableLoss(read_json(folder / "target.json"))
+        score = losses[case["score"]]
         records = [json.loads(line) for line in (folder / "evaluations.jsonl").read_text().splitlines()]
-        adaptive = [r for r in records if r["stage"].startswith("iter_")]
+        searched = [r for r in records if r["stage"] == "initial" or r["stage"].startswith("iter_")]
         final = [r for r in records if r["stage"] == "final"]
-        if len(adaptive) != 25 or len(final) != 1 or len(records) != 51:
+        if len(searched) != 50 or len(final) != 1 or len(records) != 51:
             raise ValueError(f"incomplete evaluation history in {folder}")
-        candidates = {"adaptive": adaptive, "final": final, "adaptive_and_final": adaptive + final}
-        winner = min(candidates[case["rule"]], key=lambda r: score(r["metrics"]))
+        # The reported model is the lowest-error simulation within the 50-run budget.
+        winner = min(searched, key=lambda r: score(r["metrics"]))
         if not math.isfinite(score(winner["metrics"])) or winner["run_id"] != case["expected_model"]:
             raise ValueError(f"model selection disagrees with the manuscript for {folder}")
         profile = profiles[case["series"]]
