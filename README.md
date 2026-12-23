@@ -161,7 +161,7 @@ These are final-mesh refinement counts weighted by level. Fresh runs require Enz
 
 ## Reproduce the SAGE results
 
-Version 0.7.0 includes the processed observations and simulation measurements
+[Version 0.7.0 on Zenodo](https://doi.org/10.5281/zenodo.25572517) includes the processed observations and simulation measurements
 needed for the paper's SAGE model-comparison table. The six searches use a
 quasar-mode efficiency range of [0, 0.3]. From an installed copy, run:
 

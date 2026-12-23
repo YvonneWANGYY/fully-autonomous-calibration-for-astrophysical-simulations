@@ -182,14 +182,15 @@ autocalibration reproduce-hydro --beta-final 0</code></pre>
 <details><summary>Can simulations run in parallel?</summary><p>The v0.7.0 local CLI waits for one simulator call to finish before choosing the next point. Your adapter can launch a parallel simulator and wait for its result. You can also generate the initial simulations separately in parallel and import their completed rows.</p></details>
 <details><summary>How does this compare with Bayesian optimization or simulation-based inference?</summary><p>Bayesian optimization typically models a scalar objective and uses an acquisition rule to decide where to evaluate it next. Here the flow learns from simulation inputs paired with their output profiles and proposes parameters for a specified target. Both approaches can guide sequential experiments. Simulation-based inference often aims to quantify posterior uncertainty under a prior and an observation model. This workflow uses its density to guide a search and checks its recommendation in the simulator.</p></details>
 <h3 id="cite">Cite the paper and software</h3><p>Wang, Y., Oh, B. K., Kim, J.-h., &amp; Jo, Y. <cite>Fully Autonomous Calibration for Astrophysics via Adaptive Parameter-Space Exploration</cite> (in preparation). For reproducibility, also record the software version and data used. <a href="https://github.com/YvonneWANGYY/fully-autonomous-calibration-for-astrophysical-simulations/tree/v0.7.0">Software v0.7.0</a> · <a href="https://github.com/YvonneWANGYY/fully-autonomous-calibration-for-astrophysical-simulations/tree/v0.7.0/src/autocalibration/measurements">Measured data</a>.</p>
-<p>The manuscript cites the <a href="https://doi.org/10.5281/zenodo.25268302">v0.6.0 archive</a> for the selection software. The manuscript supplement contains the current simulation records.</p><p><strong>Earlier archive.</strong> Yiyang Wang (2026), <cite>YvonneWANGYY/calibration: latest</cite>, Zenodo. This deposit preserves commit <a href="https://github.com/YvonneWANGYY/fully-autonomous-calibration-for-astrophysical-simulations/commit/fa711897e54e9f6fbf89846917618609402c892f">fa71189</a>. <a href="https://doi.org/10.5281/zenodo.24466513">DOI 10.5281/zenodo.24466513</a>.</p>
-<details><summary>Copy v0.6.0 software BibTeX</summary><pre><code>@software{wang_calibration_060,
+<p>For the measured replays on this page, cite <a href="https://doi.org/10.5281/zenodo.25572517">v0.7.0 on Zenodo · DOI 10.5281/zenodo.25572517</a>. The <a href="https://doi.org/10.5281/zenodo.25268302">v0.6.0 archive</a> preserves the earlier proposal example.</p>
+<p><strong>Earlier archive.</strong> Yiyang Wang (2026), <cite>YvonneWANGYY/calibration: latest</cite>, Zenodo. This deposit preserves commit <a href="https://github.com/YvonneWANGYY/fully-autonomous-calibration-for-astrophysical-simulations/commit/fa711897e54e9f6fbf89846917618609402c892f">fa71189</a>. <a href="https://doi.org/10.5281/zenodo.24466513">DOI 10.5281/zenodo.24466513</a>.</p>
+<details><summary>Copy v0.7.0 software BibTeX</summary><pre><code>@software{wang_calibration_070,
   author = {Wang, Yiyang},
-  title = {{YvonneWANGYY/fully-autonomous-calibration-for-astrophysical-simulations: Calibration v0.6.0}},
-  version = {v0.6.0},
+  title = {{YvonneWANGYY/fully-autonomous-calibration-for-astrophysical-simulations: Calibration v0.7.0}},
+  version = {v0.7.0},
   year = {2026},
   publisher = {Zenodo},
-  doi = {10.5281/zenodo.25268302}
+  doi = {10.5281/zenodo.25572517}
 }</code></pre></details>
 <details><summary>Copy earlier archive BibTeX</summary><pre><code>@software{wang_calibration_zenodo,
   author = {Wang, Yiyang},
