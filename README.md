@@ -118,9 +118,50 @@ Raw costs remain in `evaluations.jsonl`, and score components in
 `flow_history.jsonl`. Target loss and the final density ranking are separate
 from the cost penalty.
 
+## Return a measured simulation within your budget
+
+For the paper’s return rule, set `"return_mode": "measured"` in your
+problem file. The flow runner stops after the requested adaptive steps.
+It records the lowest-loss run as `best_observed` and its chosen run as
+`returned_simulation` in `summary.json`. Existing flow files still request
+one extra model test by default.
+
+With an explicit positive cost metric, the return weight defaults to the
+acquisition weight. These fields in a flow problem let you choose them separately.
+
+```json
+{
+  "return_mode": "measured",
+  "cost": {"metric": "cpu_seconds", "beta": 0.1},
+  "beta_final": 0.1
+}
+```
+
+Return one positive `cpu_seconds` value with every simulation. Selection
+minimizes measured loss times measured cost raised to `beta_final`.
+A zero weight selects the lowest loss. Ties favor lower cost and then
+earlier evaluation. Simple automatic cost scores can be signed, so their
+return weight is zero. To reconsider a saved run with a different weight,
+use `autocalibration reselect my-run --beta-final 0`. This prints the
+selected row without running the simulator or changing the log.
+
+## Reproduce the hydrodynamic results
+
+```sh
+autocalibration reproduce-hydro
+autocalibration reproduce-hydro --beta-final 0
+```
+
+The first command selects from 5 initial and 20 adaptive runs per search,
+using each search’s beta for the return weight. The second selects by loss
+from those same histories. Both compare against the unpenalized return
+at beta zero. Sedov at beta 0.1 uses 30.0% less refinement and the cylinder
+at beta 1 uses 96.4% less, with 6.22 times the angular-momentum error.
+These are final-mesh refinement counts weighted by level. Fresh runs require Enzo.
+
 ## Reproduce the SAGE results
 
-Version 0.6.0 includes the processed observations and simulation measurements
+Version 0.7.0 includes the processed observations and simulation measurements
 needed for the paper's SAGE model-comparison table. The six searches use a
 quasar-mode efficiency range of [0, 0.3]. From an installed copy, run:
 
@@ -139,6 +180,19 @@ observable means. The highest-mass quenched-fraction bin sets the observed
 range but is excluded from the error. An incomplete target profile is
 ineligible for selection. The published manual calibration gives
 five- and eight-observable losses of 0.090493 and 0.139199.
+The eight-target free-baryon search returns evaluation 40 with L8 = 0.093941.
+Use `--beta-final` to explore a different return weight using measured
+eight-rank wall time in seconds. The default is zero.
+
+The [measurement files](src/autocalibration/measurements/) contain
+300 SAGE evaluations with 133 bins each, their conditioning settings,
+the matched Latin hypercube trajectories, a seed-repeat summary and 150
+hydrodynamic evaluations. Blank predictions mark missing bins. The CLI
+recomputes active-search losses and uses recorded losses for the controls.
+The v0.6.0 replay remains available from a checkout with
+`autocalibration reproduce-sage src/autocalibration/paper_sage`.
+
+### Earlier proposal example
 
 To exercise the paper's flow-based proposal code, install the optional PyTorch
 dependency and train a first-round ensemble from the archived initial design:
@@ -156,7 +210,7 @@ the original first-round training settings and 5,000 draws. The output contains
 the checkpoint, training history, and proposed parameters. An independent-start
 experiment requires a fresh design and new forward simulations.
 
-The [study directory](src/autocalibration/paper_sage/) includes the binned
+The earlier v0.6.0 [study directory](src/autocalibration/paper_sage/) includes the binned
 observational targets and their source metadata, parameter transforms, initial
 and adaptive settings, logged first-round arguments, and 51 processed records
 per configuration: the 50 search simulations and the simulated density peak of
@@ -166,7 +220,7 @@ observable losses. The [flow source](src/autocalibration/paper_sage/flow/) comes
 from the fixed-baryon SMF50 run, with local filesystem and checkpoint
 publication dependencies removed. The package covers SAGE proposal generation
 and score replay. Fresh forward evaluations require a separate SAGE installation,
-its merger trees, and a simulator wrapper. The [hydrodynamic configurations](examples/hydrodynamics/) record the reported
+its merger trees, and a simulator wrapper. The [hydrodynamic configurations](examples/hydrodynamics/) record earlier
 Sedov and Rotating Cylinder settings and outcomes. New hydrodynamic runs
 require the corresponding Enzo setups.
 

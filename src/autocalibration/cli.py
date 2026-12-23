@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import AdaptiveCalibrationSession, ParameterSpec
 from .cost import check_cost, cost_settings
+from .measured_return import rank_measured
 
 
 def numeric_map(values, label):
@@ -73,10 +74,44 @@ def proposals(session, problem, output, imported, config):
         yield from session.recommend(1, candidate_pool_size=pool, seed=seed + step + 1)
 
 
+def return_weight(problem, cost):
+    mode = problem.get("return_mode", "default")
+    if mode not in ("default", "measured"):
+        raise ValueError("return_mode must be default or measured")
+    if mode == "default":
+        if "beta_final" in problem:
+            raise ValueError("beta_final requires return_mode measured")
+        return None
+    weight = problem.get("beta_final", cost["beta"] if cost else 0)
+    if type(weight) not in (int, float) or not math.isfinite(weight) or weight < 0:
+        raise ValueError("beta_final must be finite and nonnegative")
+    if weight and not cost:
+        raise ValueError("positive beta_final requires an explicit cost metric and beta")
+    return weight
+
+
+def measured_choice(output, cost, weight):
+    """Re-select an in-budget evaluation from a completed local run."""
+    records = []
+    with (output / "evaluations.jsonl").open() as stream:
+        for line in stream:
+            row = json.loads(line)
+            if row["kind"] == "final_recommendation":
+                continue
+            metric = row["metrics"][cost["metric"]] if cost else 1
+            records.append(dict(error=row["loss"], cost=metric, evaluation=row["evaluation"], row=row))
+    winner, *_ = rank_measured(records, weight, "cost", 0, None)
+    if not winner:
+        raise ValueError("no eligible measured evaluation")
+    return winner["row"]
+
+
 def run(problem_path, output):
     problem, session = read_problem(problem_path)
     command = [sys.executable if arg == "{python}" else arg for arg in problem["simulator"]]
     cost = cost_settings(problem, session)
+    weight = return_weight(problem, cost)
+    explicit_cost = cost
     auto_cost = (problem.get("method") == "neural_spline_flow" and "cost" not in problem
                  and "cost" not in session.target_profile
                  and all(p.name != "cost" for p in session.parameters))
@@ -143,7 +178,10 @@ def run(problem_path, output):
             if best is None or loss < best["loss"]:
                 best = row
     result = {"evaluations": len(session.observations), "best_observed": best}
-    if config is not None:
+    if weight is not None:
+        result["beta_final"] = weight
+        result["returned_simulation"] = measured_choice(output, explicit_cost, weight)
+    elif config is not None:
         result["final_recommendation"] = row
     (output / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
@@ -157,9 +195,15 @@ def main():
     execute = commands.add_parser("run", help="evaluate a calibration problem locally")
     execute.add_argument("problem", type=Path)
     execute.add_argument("--output", type=Path, required=True, help="new run directory")
+    reselect = commands.add_parser("reselect", help="select from saved initial and adaptive evaluations")
+    reselect.add_argument("output", type=Path)
+    reselect.add_argument("--beta-final", type=float, required=True)
     reproduce = commands.add_parser("reproduce-sage", help="reselect and score the manuscript SAGE models")
-    reproduce.add_argument("directory", nargs="?", type=Path, default=Path(__file__).with_name("paper_sage"),
-                        help="archived study directory (defaults to the bundled study)")
+    reproduce.add_argument("directory", nargs="?", type=Path, default=None,
+                        help="optional legacy study directory in v0.6.0 format")
+    hydro = commands.add_parser("reproduce-hydro", help="select measured Sedov and cylinder simulations")
+    for command in (reproduce, hydro):
+        command.add_argument("--beta-final", type=float, help="override the measured return weight")
     proposal = commands.add_parser("propose-sage", help="train and rank the first SMF50 fixed-baryon proposal pool")
     proposal.add_argument("--output", required=True, type=Path, help="new directory")
     proposal.add_argument("--smoke", action="store_true", help="one epoch and 64 draws")
@@ -170,10 +214,24 @@ def main():
             for name in ("problem.json", "simulate.py"):
                 shutil.copyfile(Path(__file__).with_name("starter") / name, args.directory / name)
             print(f"Created {args.directory / 'problem.json'}")
+        elif args.action == "reselect":
+            problem, session = read_problem(args.output / "problem.json")
+            cost = cost_settings(problem, session)
+            problem.update(return_mode="measured", beta_final=args.beta_final)
+            weight = return_weight(problem, cost)
+            print(json.dumps(measured_choice(args.output, cost, weight), indent=2, allow_nan=False))
         elif args.action == "propose-sage":
             from .paper_sage.propose import propose
             propose(args.output, args.smoke)
+        elif args.action == "reproduce-hydro":
+            from .measurements import reproduce_hydro
+            print(json.dumps(list(reproduce_hydro(args.beta_final)), indent=2, allow_nan=False))
+        elif args.action == "reproduce-sage" and args.directory is None:
+            from .measurements import reproduce_sage
+            print(json.dumps(list(reproduce_sage(args.beta_final or 0)), indent=2, allow_nan=False))
         elif args.action == "reproduce-sage":
+            if args.beta_final is not None:
+                raise ValueError("legacy study directories lack measured costs")
             from .sage import replay
             print(json.dumps(list(replay(args.directory)), indent=2, allow_nan=False))
         else:

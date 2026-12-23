@@ -40,6 +40,26 @@ class LocalRunnerTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             run(self.path, first)
 
+    def test_measured_return_and_reselection(self):
+        from autocalibration.cli import measured_choice
+        problem = json.loads(self.path.read_text())
+        problem["return_mode"] = "measured"
+        self.path.write_text(json.dumps(problem))
+        output = self.root / "measured"
+        result = run(self.path, output)
+        self.assertEqual(result["returned_simulation"], result["best_observed"])
+        self.assertEqual(result["evaluations"], 5)
+
+        rows = [
+            dict(evaluation=1, kind="imported", loss=1, metrics={"time": 8}),
+            dict(evaluation=2, kind="adaptive", loss=2, metrics={"time": 3}),
+            dict(evaluation=3, kind="final_recommendation", loss=0, metrics={"time": 2}),
+        ]
+        (output / "evaluations.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+        cost = {"metric": "time", "beta": 1}
+        self.assertEqual(measured_choice(output, cost, 1), rows[1])
+        self.assertEqual(measured_choice(output, cost, 0), rows[0])
+
     def test_failed_simulator_preserves_completed_rows(self):
         self.wrapper.write_text(
             "from pathlib import Path\n"

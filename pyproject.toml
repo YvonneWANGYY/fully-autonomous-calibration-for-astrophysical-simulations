@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fully-autonomous-calibration"
-version = "0.6.0"
+version = "0.7.0"
 description = "Lightweight adaptive-calibration recommendation utilities and public examples."
 requires-python = ">=3.10"
 dependencies = []
@@ -21,5 +21,5 @@ where = ["src"]
 autocalibration = "autocalibration.cli:main"
 
 [tool.setuptools.package-data]
-autocalibration = ["starter/*.json", "starter/*.py"]
+autocalibration = ["measurements/*.csv", "measurements/*.json", "starter/*.json", "starter/*.py"]
 "autocalibration.paper_sage" = ["*.json", "*/*.json", "*/*.jsonl", "flow/*.py"]

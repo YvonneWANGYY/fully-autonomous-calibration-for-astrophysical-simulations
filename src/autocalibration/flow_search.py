@@ -148,7 +148,8 @@ def flow_rounds(session, problem, output, config):
     rounds = problem["adaptive_steps"]
     params = None
     with (output / "flow_history.jsonl").open("x") as log:
-        for step in range(rounds + 1):
+        extra_test = problem.get("return_mode") != "measured"
+        for step in range(rounds + int(extra_test)):
             final = step == rounds
             seed = (problem["seed"] + step * 1009) % (2**32)
             x, c = datasets(session)
