@@ -119,3 +119,31 @@ samp { overflow-wrap:anywhere; }
   .terms { grid-template-columns:1fr; gap:.15rem; }
   .terms dd { margin-bottom:.5rem; }
 }
+
+/* Project guide */
+body { background: #faf8f1; }
+header { background: #173f32; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; }
+.bar .brand { color: #fffaf0; font-size: clamp(1.1rem, 2vw, 1.65rem); letter-spacing: .025em; text-transform: none; }
+.bar a:last-child { position: static; transform: none; color: #fffaf0; }
+.layout { max-width: 1170px; padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+.intro { background: transparent; border: 0; padding: 0; }
+.intro h1 { max-width: 17ch; color: var(--green); }
+.intro .lede { max-width: 55ch; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.actions a { padding: .5rem 1rem; border: 1px solid var(--green); text-decoration: none; }
+.actions a:hover { text-decoration: underline; }
+.finding, .choices > div, .result { background: #fffdf7; }
+.finding { margin: 2rem 0; padding: 1.25rem clamp(1rem, 3vw, 2rem); border-left: 3px solid var(--red); }
+.finding h2 { font-size: 1.55rem; margin: 0; }
+.finding strong { color: var(--red); font-variant-numeric: tabular-nums; }
+.finding p:last-child, .choices p:last-child { margin-bottom: 0; }
+.glossary { background: transparent; padding: 0; }
+.glossary dl { padding: .4rem 0 1rem; }
+section > h2 { max-width: 24ch; }
+section > p { max-width: 75ch; }
+th { background: #efeee4; }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.4rem 5%; border-top: 1px solid var(--rule); }
+@media (max-width: 800px) {
+  .toc { background: #faf8f1; }
+  .bar { text-align: left; }
+}
